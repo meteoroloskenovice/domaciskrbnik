@@ -1,0 +1,257 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Domači skrbnik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Postavitev: en stolpec kot telefonska aplikacija, spodnja navigacija, obrazec kot spodnji list */
+:root{--bg:#eef3f4;--card:#fff;--fg:#10262b;--mut:#566e74;--line:#d5e1e3;--acc:#0b6e75;--on:#fff;--late:#b3261e;--soon:#945c00;--ok:#23734a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c181b;--card:#142529;--fg:#e6f1f2;--mut:#93adb2;--line:#264046;--acc:#5ccbd0;--on:#06282b;--late:#ff8a80;--soon:#f2bd5c;--ok:#74d3a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c181b;--card:#142529;--fg:#e6f1f2;--mut:#93adb2;--line:#264046;--acc:#5ccbd0;--on:#06282b;--late:#ff8a80;--soon:#f2bd5c;--ok:#74d3a0;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 "Figtree",system-ui,sans-serif}
+.wrap{max-width:480px;margin:auto;padding-block:16px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;text-wrap:balance}
+h1{font-size:1.7rem}h2{font-size:1.05rem;margin:22px 0 8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;min-height:44px}
+button.main{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mut{color:var(--mut);font-size:.88rem}
+.hero{margin-top:14px;background:var(--card);border-radius:22px;padding:18px;display:flex;gap:16px;align-items:center}
+.hero svg{flex:none;width:84px;height:84px}
+.hero b{display:block;font:700 1.25rem "Bricolage Grotesque",system-ui,sans-serif}
+.note{margin-top:10px;border:1px dashed var(--soon);border-radius:12px;padding:10px 12px;font-size:.9rem;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px}
+.chips button{white-space:nowrap;border-radius:99px}
+.chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.item{background:var(--card);border-radius:16px;padding:12px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.days{flex:none;width:44px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.days b{display:block;font-size:1.45rem}.days span{font-size:.7rem}
+.late .days{color:var(--late)}.soon .days{color:var(--soon)}.ok .days{color:var(--ok)}
+.info{flex:1;min-width:0;text-align:left;border:0;background:none;padding:0;overflow-wrap:anywhere}
+.info strong{display:block}
+.done{flex:none;width:44px;padding:0;border-radius:50%;font-size:1.2rem}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+nav button{font-size:.85rem;flex:1;max-width:150px;border:0;white-space:nowrap;padding-inline:6px}
+nav button[aria-current="page"]{color:var(--acc);font-weight:700}
+nav button.main{color:var(--on)}
+dialog{width:100%;max-width:480px;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;background:var(--card);color:var(--fg);padding:18px;max-height:92%}
+dialog::backdrop{background:#0008}
+label{display:block;font-size:.88rem;color:var(--mut);margin-top:10px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:3px;color:var(--fg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1}
+.ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:2px solid}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-variant-numeric:tabular-nums}
+.cal button{padding:4px 0;min-height:48px;border-radius:10px}
+.cal button[aria-pressed="true"]{border:2px solid var(--acc);font-weight:700}
+.cal button.today{background:var(--acc);color:var(--on)}
+.dots{display:flex;gap:2px;justify-content:center;height:6px}.dots i{width:6px;height:6px;border-radius:3px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 82px;gap:8px;align-items:center;margin:6px 0;font-size:.85rem;font-variant-numeric:tabular-nums}
+.bar>span:first-child{overflow-wrap:anywhere}.bar>span:last-child{text-align:right}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--acc)}
+.contact{font-size:.88rem;user-select:text}.contact a{color:var(--acc)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:448px;margin:auto;background:var(--fg);color:var(--bg);border-radius:14px;padding:8px 8px 8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#toast button{background:none;color:inherit}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600;700&display=swap">
+<div class="wrap">
+<header><div><h1>Domači skrbnik</h1><div class="mut" id="today"></div></div><button id="theme">Tema</button></header>
+<main id="view"></main>
+</div>
+<div id="toast" hidden></div>
+<nav><button data-tab="home">Pregled</button><button data-tab="calendar">Koledar</button><button class="main" id="add">+ Dodaj</button><button data-tab="costs">Stroški</button><button data-tab="settings">Več</button></nav>
+<dialog id="dlg"><form id="form">
+<h2 id="ftitle" style="margin-top:0" tabindex="-1" autofocus></h2>
+<div class="chips" id="tpl"></div>
+<label for="name">Kaj ne smeš pozabiti?</label><input id="name" required maxlength="60">
+<label for="cat">Skupina</label><select id="cat"></select>
+<div id="newbox" hidden><label for="newcat">Ime nove skupine</label><input id="newcat" maxlength="30"></div>
+<label for="date">Rok</label><input id="date" type="date" required>
+<label for="warn">Opozori me</label><select id="warn"><option value="0">Na dan roka</option><option value="1">1 dan prej</option><option value="3">3 dni prej</option><option value="7">7 dni prej</option><option value="14">14 dni prej</option><option value="30">30 dni prej</option><option value="60">60 dni prej</option></select>
+<label for="rep">Ponavljanje</label><select id="rep"></select>
+<label for="cost">Predviden strošek v € (neobvezno)</label><input id="cost" type="number" min="0" step="0.01" inputmode="decimal">
+<label for="memo">Opomba (št. police, serviser, kje je račun)</label><textarea id="memo" rows="2"></textarea>
+<label for="cname">Serviser ali kontakt (neobvezno)</label><input id="cname" maxlength="60" list="contacts"><datalist id="contacts"></datalist>
+<label for="phone">Telefon kontakta</label><input id="phone" type="tel" maxlength="30">
+<div class="row"><button type="button" id="del">Izbriši</button><button type="button" id="cancel">Prekliči</button><button class="main">Shrani</button></div>
+</form></dialog>
+<dialog id="ldlg"><form id="lform"><h2 style="margin-top:0" tabindex="-1" autofocus>Uredi zapis</h2>
+<label for="lname">Opravilo</label><input id="lname" required maxlength="60">
+<label for="ldate">Opravljeno dne</label><input id="ldate" type="date" required>
+<label for="lcost">Dejanski strošek v €</label><input id="lcost" type="number" min="0" step="0.01" inputmode="decimal">
+<div class="row"><button type="button" id="ldel">Izbriši</button><button type="button" id="lcancel">Prekliči</button><button class="main">Shrani</button></div></form></dialog>
+<script>
+const KEY='skrbnik-v1',CATS=['Avto','Dom','Zavarovanja','Garancije','Rastline','Zdravje','Drugo'];
+const REPS={'0':'Enkratno','3d':'Na 3 dni','7d':'Tedensko','14d':'Na 14 dni','1m':'Mesečno','3m':'Na 3 mesece','6m':'Na 6 mesecev','12m':'Letno','24m':'Na 2 leti'};
+const TPL=[['Registracija avta','Avto','12m'],['Menjava pnevmatik','Avto','6m'],['Zalivanje rož','Rastline','3d'],['Zavarovanje doma','Zavarovanja','12m'],['Garancija aparata','Garancije','0'],['Zobozdravnik','Zdravje','6m'],['Čiščenje filtra klime','Dom','6m']];
+const $=s=>document.querySelector(s);
+const cur=c=>S?.ren?.[c]||c;
+const allCats=()=>[...new Set([...CATS.map(cur),...S.items.map(i=>i.cat)])];
+function fillCats(v){$('#cat').innerHTML=allCats().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')+'<option value="">+ Nova skupina…</option>';$('#cat').value=v;newBox()}
+function newBox(){const n=$('#cat').value==='';$('#newbox').hidden=!n;$('#newcat').required=n}
+const ICONS=['🚗','🏠','🛡️','🧾','🪴','🩺','📌','🐾','🚲','🔧','🔥','💡','💧','🧹','👶','🏕️','⛵','💻','📅','💳'];
+const COLORS=['#2f6fb0','#8a5a2b','#6a4fb3','#b0467a','#2e8b57','#c2453d','#5f7378','#b07d12'];
+function look(c){const n=CATS.findIndex(x=>cur(x)===c),own=S.style?.[c];const h=[...c].reduce((a,x)=>a+x.charCodeAt(0),0);return own||{icon:ICONS[n<0?18:n],color:COLORS[n<0?h%8:n]}}
+const badge=c=>`<span class="ico" aria-hidden="true" style="border-color:${esc(look(c).color)}">${esc(look(c).icon)}</span>`;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=()=>iso(new Date());
+const diff=s=>Math.round((parse(s)-parse(now()))/864e5);
+function next(from,rep){const d=parse(from),n=parseInt(rep);if(rep.endsWith('d')){d.setDate(d.getDate()+n);return iso(d)}
+ const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)}
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=s=>parse(s).toLocaleDateString('sl-SI',{day:'numeric',month:'long',year:'numeric'});
+const eur=n=>n.toLocaleString('sl-SI',{style:'currency',currency:'EUR'});
+function valid(s){const str=v=>v===undefined||typeof v==='string';if(s&&Array.isArray(s.items)&&!s.items.every(i=>i&&str(i.cname)&&str(i.phone)))return false;if(s&&Array.isArray(s.log)&&!s.log.every(l=>l&&str(l.cat)))return false;if(s&&s.style&&!Object.values(s.style).every(v=>v&&typeof v.icon==='string'&&/^#[0-9a-f]{6}$/i.test(v.color)))return false;if(s&&s.ren&&!Object.values(s.ren).every(v=>typeof v==='string'))return false;const ok=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);return s&&Array.isArray(s.items)&&Array.isArray(s.log)&&s.items.every(i=>i&&typeof i.name==='string'&&ok(i.date)&&i.rep in REPS&&typeof i.cat==='string'&&typeof i.id==='string')&&s.log.every(l=>l&&typeof l.name==='string'&&ok(l.date))}
+const sample=()=>({sample:true,theme:'',log:[['Servis avta','Avto',-70,190],['Čiščenje dimnika','Dom',-40,45],['Zobozdravnik','Zdravje',-12,60]].map(a=>({name:a[0],cat:cur(a[1]),date:plus(a[2]),cost:a[3],demo:true})),items:[['Zalivanje rož','Rastline',-1,'7d',0],['Menjava pnevmatik','Avto',5,'6m',40],['Registracija avta','Avto',23,'12m',320],['Zavarovanje doma','Zavarovanja',64,'12m',180],['Garancija pralnega stroja','Garancije',210,'0',0]].map(a=>({id:uid(),name:a[0],cat:cur(a[1]),date:plus(a[2]),rep:a[3],cost:a[4],memo:'',demo:true,...(a[1]==='Avto'?{cname:'Avtoservis Primer (izmišljen)',phone:'000 000 000'}:{})}))});
+let S,saved=true;
+try{const r=JSON.parse(localStorage.getItem(KEY));S=valid(r)?r:sample()}catch(e){S=sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch(e){saved=false}}
+let tab='home',filter='Vse',edit=null,timer;
+const warn=i=>i.warn??14;
+const isSoon=i=>{const n=diff(i.date);return n>=0&&n<=warn(i)};
+const level=i=>diff(i.date)<0?'late':isSoon(i)?'soon':'ok';
+let query='';
+function search(){const q=query.trim().toLocaleLowerCase('sl');let hits=0;document.querySelectorAll('[data-group]').forEach(g=>{let any=false;g.querySelectorAll('[data-s]').forEach(c=>{c.hidden=!c.dataset.s.includes(q);if(!c.hidden){any=true;hits++}});g.hidden=!any});const none=$('#none');if(none)none.hidden=!q||hits>0}
+function contact(i){if(!i.cname&&!i.phone)return'';const p=i.phone||'';return `<div class="contact">${esc(i.cname||'Kontakt')}${p?` · <a href="tel:${esc(p.replace(/[^+\d]/g,''))}">${esc(p)}</a>`:''}</div>`}
+function card(i){const n=diff(i.date),a=Math.abs(n),w=n===0?'danes':(a===1?'dan':a===2?'dneva':'dni')+(n<0?' zamude':'');
+ return `<div class="item ${level(i)}" data-s="${esc([i.name,i.cat,i.memo||'',i.cname||'',i.phone||''].join(' ').toLocaleLowerCase('sl'))}"><div class="days"><b>${n===0?'!':a}</b><span>${w}</span></div>${badge(i.cat)}<div style="flex:1;min-width:0"><button class="info" data-edit="${esc(i.id)}"><strong>${esc(i.name)}</strong><span class="mut">${esc(i.cat)} · ${fmt(i.date)}${i.cost>0?' · '+eur(+i.cost):''}</span></button>${contact(i)}</div><button class="done" data-done="${esc(i.id)}" aria-label="Opravljeno: ${esc(i.name)}">✓</button></div>`}
+function home(){const all=[...S.items].sort((a,b)=>a.date.localeCompare(b.date));
+ const late=all.filter(i=>diff(i.date)<0).length,soon=all.filter(isSoon).length;
+ const score=all.length?Math.round(100*(all.length-late)/all.length):100;
+ const cost=all.filter(i=>{const n=diff(i.date);return n<=30}).reduce((s,i)=>s+(+i.cost||0),0);
+ const col=late?'late':soon?'soon':'ok';
+ let h=`<div class="hero"><svg viewBox="0 0 84 84" role="img" aria-label="${score}% brez zamude"><path d="M8 40 42 10l34 30v36H8Z" fill="none" stroke="var(--${col})" stroke-width="5" stroke-linejoin="round"/><text x="42" y="60" text-anchor="middle" font-size="20" font-weight="700" fill="var(--fg)">${score}%</text></svg><div><b>${late?'Nekaj te že čaka':soon?'Kmalu bo treba ukrepati':'Doma je vse pod nadzorom'}</b><div class="mut">V zamudi: ${late} · Kmalu: ${soon}<br>Stroški do 30 dni (z zamujenimi): ${eur(cost)}</div></div></div>`;
+ if(S.sample)h+=`<div class="note"><span>To so izmišljeni primeri.</span><button id="clear">Odstrani primere</button></div>`;
+ const cats=['Vse',...allCats().filter(c=>all.some(i=>i.cat===c))];if(!cats.includes(filter))filter='Vse';
+ h+=`<input id="q" type="search" aria-label="Išči" placeholder="Išči po imenu, skupini ali opombi" value="${esc(query)}" style="margin-top:14px;background:var(--card)">`;
+ h+=`<div class="chips">${cats.map(c=>`<button data-filter="${esc(c)}" aria-pressed="${c===filter}">${c==='Vse'?'':esc(look(c).icon)+' '}${esc(c)}</button>`).join('')}</div>`;
+ const list=all.filter(i=>filter==='Vse'||i.cat===filter);
+ for(const[t,f]of[['V zamudi','late'],['Kmalu na vrsti','soon'],['Pozneje','ok']]){const g=list.filter(i=>level(i)===f);if(g.length)h+=`<section data-group><h2>${t}</h2>`+g.map(card).join('')+'</section>'}
+ h+='<p class="mut" id="none" hidden>Ni zadetkov. Preveri zapis ali izberi skupino »Vse«.</p>';
+ if(!list.length)h+='<h2>Seznam je prazen</h2><p class="mut">Pritisni »+ Dodaj« in vpiši prvi opomnik.</p>';return h}
+const MONTH=d=>d.toLocaleDateString('sl-SI',{month:'long',year:'numeric'});
+let month=now().slice(0,7),day=now(),mode='plan';
+function occurrences(end){const out=[];for(const i of S.items){let d=i.date,first=true;for(let k=0;k<800&&d<=end;k++){out.push({i,date:d,first});if(i.rep==='0')break;d=next(d<now()?now():d,i.rep);first=false}}return out}
+function calendar(){const[y,m]=month.split('-').map(Number),lead=(new Date(y,m-1,1).getDay()+6)%7,len=new Date(y,m,0).getDate();
+ const occ=occurrences(iso(new Date(y,m,0)));let cells='<span></span>'.repeat(lead);
+ for(let n=1;n<=len;n++){const d=month+'-'+String(n).padStart(2,'0'),on=occ.filter(o=>o.date===d);
+  cells+=`<button data-day="${d}" class="${d===now()?'today':''}" aria-pressed="${d===day}" aria-label="${fmt(d)}, dogodkov: ${on.length}">${n}<span class="dots">${on.slice(0,4).map(o=>`<i style="background:${esc(look(o.i.cat).color)}"></i>`).join('')}</span></button>`}
+ const sel=occ.filter(o=>o.date===day);
+ return `<div class="row" style="flex-wrap:nowrap;align-items:center"><button data-month="-1" style="flex:none" aria-label="Prejšnji mesec">‹</button><h2 style="margin:0;text-align:center">${MONTH(new Date(y,m-1,1))}</h2><button data-month="1" style="flex:none" aria-label="Naslednji mesec">›</button></div><div class="cal mut" style="margin:12px 0 4px">${['po','to','sr','če','pe','so','ne'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${cells}</div><h2>${fmt(day)}</h2>`+
+ (sel.map(o=>o.first?card(o.i):`<div class="item">${badge(o.i.cat)}<div style="min-width:0"><strong>${esc(o.i.name)}</strong><div class="mut">Predvidena ponovitev</div></div></div>`).join('')||'<p class="mut">Ta dan ni rokov.</p>')}
+const bars=rows=>{const max=Math.max(...rows.map(r=>r[1]),1);return rows.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><span><i style="width:${v/max*100}%"></i></span><span>${eur(v)}</span></div>`).join('')};
+function costs(){const t=new Date(),dir=mode==='plan'?1:-1;
+ const months=[...Array(12)].map((_,k)=>new Date(t.getFullYear(),t.getMonth()+dir*k,1));if(dir<0)months.reverse();
+ const end=iso(new Date(t.getFullYear(),t.getMonth()+12,0));
+ const keys=months.map(d=>iso(d).slice(0,7));
+ const data=(mode==='plan'?occurrences(end).map(o=>({date:o.date<now()?now():o.date,cat:o.i.cat,cost:+o.i.cost||0})):S.log.map(l=>({date:l.date,cat:l.cat||cur('Drugo'),cost:+l.cost||0}))).filter(x=>keys.includes(x.date.slice(0,7)));
+ const per=months.map((d,k)=>[d.toLocaleDateString('sl-SI',{month:'short',year:'2-digit'}),data.filter(x=>x.date.startsWith(keys[k])).reduce((a,x)=>a+x.cost,0)]);
+ const cats={};data.forEach(x=>{if(x.cost)cats[x.cat]=(cats[x.cat]||0)+x.cost});
+ const total=per.reduce((a,x)=>a+x[1],0),top=per.reduce((a,x)=>x[1]>a[1]?x:a);
+ return `<div class="chips"><button data-mode="plan" aria-pressed="${mode==='plan'}">Napoved</button><button data-mode="spent" aria-pressed="${mode==='spent'}">Porabljeno</button></div><h2>${mode==='plan'?'Naslednjih 12 mesecev':'Zadnjih 12 mesecev'}: ${eur(total)}</h2>`+
+ (total?`<p class="mut">Najdražji mesec: ${top[0]} (${eur(top[1])})</p><h2>Po mesecih</h2>${bars(per)}<h2>Po rubrikah</h2>${bars(Object.entries(cats).sort((a,b)=>b[1]-a[1]))}`:'<p class="mut">Ni stroškov. Vpiši jih pri dogodkih.</p>')+history()}
+function history(){return `<h2>Zgodovina</h2><p class="mut">Za popravek se dotakni zapisa.</p>`+(S.log.map((l,n)=>[l,n]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[1]-a[1]).map(([l,n])=>`<div class="item">${badge(l.cat||cur('Drugo'))}<button class="info" data-log="${n}"><strong>${esc(l.name)}</strong><span class="mut">${fmt(l.date)}${l.cost>0?' · '+eur(+l.cost):''}</span></button></div>`).join('')||'<p class="mut">Ko pri dogodku pritisneš ✓, se zapiše sem.</p>')}
+function settings(){return ghui()+`<h2>Varnostna kopija</h2><p class="mut">Podatki ostanejo samo v tem brskalniku. Če izbrišeš podatke brskalnika, izginejo, zato si kopijo občasno shrani, na primer v beležko.</p><div class="row"><button id="copy">Kopiraj kopijo</button></div><label for="backup">Za obnovitev prilepi kopijo sem</label><textarea id="backup" rows="5"></textarea><div class="row"><button id="restore">Obnovi (zamenja trenutne podatke)</button></div><h2>Preimenuj rubrike</h2>${allCats().map((c,n)=>`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="ren${n}" aria-label="Novo ime za ${esc(c)}" value="${esc(c)}" maxlength="30" style="margin:0;flex:1;min-width:0"><button data-ren="${n}" style="flex:none">Preimenuj</button></div>`).join('')}<h2>Ikone in barve rubrik</h2>${allCats().map((c,n)=>`<div class="item">${badge(c)}<span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(c)}</span><select data-icon="${n}" aria-label="Ikona: ${esc(c)}" style="width:68px;margin:0">${ICONS.map(x=>`<option ${x===look(c).icon?'selected':''}>${x}</option>`).join('')}</select><input type="color" data-color="${n}" aria-label="Barva: ${esc(c)}" value="${esc(look(c).color)}" style="width:48px;height:44px;padding:4px;margin:0"></div>`).join('')}<h2>Demo podatki</h2><p class="mut">Doda pet izmišljenih primerov. Tvoji vnosi ostanejo.</p><div class="row"><button id="demo">Naloži demo podatke</button></div><h2>Dobro je vedeti</h2><p class="mut">Aplikacija ne pošilja obvestil, ko je zaprta. Odpri jo vsaj enkrat na teden.</p>`}
+function render(){document.documentElement.toggleAttribute('data-theme',!!S.theme);if(S.theme)document.documentElement.dataset.theme=S.theme;
+ $('#today').textContent=new Date().toLocaleDateString('sl-SI',{weekday:'long',day:'numeric',month:'long'});
+ $('#view').innerHTML=(saved?'':'<div class="note">Ta brskalnik ne dovoli shranjevanja. Spremembe bodo ob zaprtju izgubljene.</div>')+{home,calendar,costs,settings}[tab]();
+ document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));search()}
+document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;search()}});
+function toast(msg,undo){clearTimeout(timer);const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>`;if(undo){const b=document.createElement('button');b.textContent='Razveljavi';b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;timer=setTimeout(()=>t.hidden=true,6000)}
+function commit(){S.upd=Date.now();save();render();gpush()}
+function open(i){edit=i;$('#form').reset();$('#ftitle').textContent=i?'Uredi opomnik':'Nov opomnik';$('#tpl').hidden=!!i;$('#del').hidden=!i;$('#del').textContent='Izbriši';
+ $('#name').value=i?i.name:'';fillCats(i?i.cat:cur('Dom'));$('#newcat').value='';$('#date').value=i?i.date:plus(7);$('#rep').value=i?i.rep:'0';$('#warn').value=i?warn(i):14;$('#cost').value=i&&i.cost?i.cost:'';$('#memo').value=i?i.memo||'':'';$('#cname').value=i?i.cname||'':'';$('#phone').value=i?i.phone||'':'';$('#contacts').innerHTML=[...new Set(S.items.map(x=>x.cname).filter(Boolean))].map(x=>`<option value="${esc(x)}"></option>`).join('');$('#dlg').showModal()}
+$('#cat').addEventListener('change',newBox);
+$('#rep').innerHTML=Object.entries(REPS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#tpl').innerHTML=TPL.map((t,n)=>`<button type="button" data-tpl="${n}">${t[0]}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;render();scrollTo(0,0)}
+ else if(d.ren){const old=allCats()[d.ren],name=$('#ren'+d.ren).value.trim(),low=x=>x.toLocaleLowerCase('sl');
+  if(!name){toast('Vpiši novo ime');return}if(name===old){toast('Ime je enako kot prej');return}
+  if(['Vse',...allCats()].some(c=>c!==old&&low(c)===low(name))){toast('Rubrika s tem imenom že obstaja');return}
+  const before=JSON.stringify(S),base=CATS.find(c=>cur(c)===old),st=look(old);S.style={...S.style,[name]:st};delete S.style[old];S.log.forEach(l=>{if(l.cat===old)l.cat=name});if(base)S.ren={...S.ren,[base]:name};
+  S.items.forEach(i=>{if(i.cat===old)i.cat=name});if(filter===old)filter=name;commit();toast('Preimenovano',()=>{S=JSON.parse(before);commit()})}
+ else if(d.month){const[y,m]=month.split('-').map(Number);month=iso(new Date(y,m-1+ +d.month,1)).slice(0,7);day=month===now().slice(0,7)?now():month+'-01';render()}
+ else if(d.day){day=d.day;render()}
+ else if(d.mode){mode=d.mode;render()}
+ else if(d.log){entry=S.log[d.log];$('#lname').value=entry.name;$('#ldate').value=entry.date;$('#lcost').value=entry.cost||'';$('#ldel').textContent='Izbriši';$('#ldlg').showModal()}
+ else if(b.id==='lcancel')$('#ldlg').close();
+ else if(b.id==='ldel'){if(b.textContent==='Izbriši'){b.textContent='Res izbriši?';return}const before=JSON.stringify(S);S.log=S.log.filter(l=>l!==entry);$('#ldlg').close();commit();toast('Zapis izbrisan',()=>{S=JSON.parse(before);commit()})}
+ else if(d.filter){const x=b.parentElement.scrollLeft;filter=d.filter;render();$('#view .chips').scrollLeft=x}
+ else if(d.tpl){const t=TPL[d.tpl];$('#name').value=t[0];$('#cat').value=cur(t[1]);newBox();$('#rep').value=t[2]}
+ else if(d.edit)open(S.items.find(i=>i.id===d.edit));
+ else if(d.done){const before=JSON.stringify(S),i=S.items.find(x=>x.id===d.done);S.log.push({cat:i.cat,demo:i.demo,name:i.name,date:now(),cost:+i.cost||0});
+  if(i.rep==='0')S.items=S.items.filter(x=>x!==i);else i.date=next(now(),i.rep);
+  commit();toast(i.rep==='0'?'Opravljeno':'Naslednjič: '+fmt(i.date),()=>{S=JSON.parse(before);commit()})}
+ else if(b.id==='add')open(null);
+ else if(b.id==='cancel')$('#dlg').close();
+ else if(b.id==='del'){if(b.textContent==='Izbriši'){b.textContent='Res izbriši?';return}const before=JSON.stringify(S);S.items=S.items.filter(i=>i!==edit);$('#dlg').close();commit();toast('Izbrisano',()=>{S=JSON.parse(before);commit()})}
+ else if(b.id==='clear'){const old=!S.items.concat(S.log).some(x=>x.demo);S.items=old?[]:S.items.filter(x=>!x.demo);S.log=old?[]:S.log.filter(x=>!x.demo);S.sample=false;commit()}
+ else if(b.id==='demo'){if(S.items.some(x=>x.demo)){toast('Demo podatki so že naloženi')}else{const x=sample();S.items.push(...x.items);S.log=S.log.filter(l=>!l.demo).concat(x.log);S.sample=true;tab='home';filter='Vse';commit();scrollTo(0,0)}}
+ else if(b.id==='theme'){const dark=S.theme?S.theme==='dark':(document.documentElement.dataset.theme==='dark'||matchMedia('(prefers-color-scheme: dark)').matches);S.theme=dark?'light':'dark';commit()}
+ else if(b.id==='copy'){const text=JSON.stringify(S),fail=()=>{$('#backup').value=text;$('#backup').select();toast('Označeno besedilo kopiraj ročno')};
+  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>toast('Kopija je v odložišču'),fail):fail()}
+ else if(b.id==='restore'){try{const r=JSON.parse($('#backup').value);if(!valid(r))throw 0;const before=JSON.stringify(S);S=r;commit();toast('Obnovljeno',()=>{S=JSON.parse(before);commit()})}catch(x){toast('To ni veljavna kopija. Prilepi celotno besedilo.')}}
+});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const name=$('#name').value.trim();if(!name){$('#name').value='';$('#name').reportValidity();return}
+ let cat=$('#cat').value;if(!cat){const t=$('#newcat').value.trim();if(!t){$('#newcat').value='';$('#newcat').reportValidity();return}
+  cat=['Vse',...allCats()].find(c=>c.toLocaleLowerCase('sl')===t.toLocaleLowerCase('sl'))||t;if(cat==='Vse')cat=cur('Drugo')}
+ const v={name,cat,date:$('#date').value,rep:$('#rep').value,warn:+$('#warn').value,cost:+$('#cost').value||0,memo:$('#memo').value,cname:$('#cname').value.trim(),phone:$('#phone').value.trim()};
+ if(edit)Object.assign(edit,v,{demo:false});else S.items.push({id:uid(),...v});$('#dlg').close();if(tab!=='calendar'){tab='home';filter='Vse';query=''}commit();toast('Shranjeno')});
+document.addEventListener('change',e=>{const d=e.target.dataset,n=d.icon??d.color;if(n===undefined)return;const c=allCats()[n];S.style={...S.style,[c]:{...look(c),[d.icon!==undefined?'icon':'color']:e.target.value}};commit()});
+let entry;
+$('#lform').addEventListener('submit',e=>{e.preventDefault();Object.assign(entry,{name:$('#lname').value.trim()||entry.name,date:$('#ldate').value,cost:+$('#lcost').value||0,demo:false});$('#ldlg').close();commit();toast('Shranjeno')});
+$('#cname').addEventListener('input',()=>{const m=S.items.find(i=>i.cname===$('#cname').value&&i.phone);if(m&&!$('#phone').value)$('#phone').value=m.phone});
+document.addEventListener('wheel',e=>{const c=e.target.closest?.('.chips');if(!c||e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const before=c.scrollLeft;c.scrollLeft+=e.deltaY*(e.deltaMode===1?32:1);if(c.scrollLeft!==before)e.preventDefault()},{passive:false});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+render();
+
+/* ===== GitHub sinhronizacija (zasebni repozitorij, podatki v JSON) ===== */
+const GK='skrbnik-gh';let GH=null,gsha=null,gst='',gtimer,gbusy=false;
+try{GH=JSON.parse(localStorage.getItem(GK))}catch(e){}
+const unb64=t=>decodeURIComponent(escape(atob(t.replace(/\s/g,''))));
+const gurl=()=>'https://api.github.com/repos/'+GH.repo+'/contents/'+GH.path.split('/').map(encodeURIComponent).join('/');
+const ghd=()=>({Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+const hm=()=>new Date().toLocaleTimeString('sl-SI',{hour:'2-digit',minute:'2-digit'});
+function gset(t){gst=t;const e=document.getElementById('gst');if(e)e.textContent=t}
+function gerr(r){return new Error(r.status===401?'napačen ali potekel token':r.status===403?'token nima pravic':r.status===404?'repozitorij ni najden':'napaka '+r.status)}
+async function gget(){const r=await fetch(gurl()+'?t='+Date.now(),{headers:ghd(),cache:'no-store'});
+ if(r.status===404){const q=await fetch('https://api.github.com/repos/'+GH.repo,{headers:ghd()});if(!q.ok)throw gerr(q);gsha=null;return null}
+ if(!r.ok)throw gerr(r);const j=await r.json();gsha=j.sha;if(!j.content)throw new Error('datoteka je prevelika');
+ const d=JSON.parse(unb64(j.content));return valid(d)?d:null}
+async function gput(){const r=await fetch(gurl(),{method:'PUT',headers:{...ghd(),'Content-Type':'application/json'},body:JSON.stringify({message:'Posodobitev '+new Date().toISOString(),content:btoa(unescape(encodeURIComponent(JSON.stringify(S,null,1)))),...(gsha?{sha:gsha}:{})})});
+ if(r.status===409||r.status===422)return false;if(!r.ok)throw gerr(r);gsha=(await r.json()).content.sha;return true}
+function gtake(r){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+async function gsync(){if(!GH||gbusy)return;gbusy=true;gset('Sinhroniziram …');
+ try{const r=await gget();
+  if(r&&((S.sample&&!r.sample)||(r.upd||0)>(S.upd||0)))gtake(r);
+  else if(!S.sample&&(!r||(S.upd||0)>(r.upd||0))){if(!await gput()){await gget();await gput()}}
+  gset('Sinhronizirano ob '+hm())}catch(e){gset('Napaka: '+e.message)}gbusy=false}
+function gpush(){if(!GH)return;clearTimeout(gtimer);gtimer=setTimeout(async()=>{if(gbusy){gpush();return}
+ gbusy=true;gset('Shranjujem …');let again=false;
+ try{if(await gput())gset('Shranjeno v GitHub ob '+hm());else again=true}catch(e){gset('Napaka: '+e.message)}
+ gbusy=false;if(again)gsync()},1500)}
+function ghui(){return `<h2>GitHub sinhronizacija</h2><p class="mut">${GH?'Povezano z <b>'+esc(GH.repo)+'</b> ('+esc(GH.path)+'). Spremembe se samodejno zapisujejo.':'Podatke lahko samodejno hraniš v JSON datoteki v zasebnem GitHub repozitoriju. Na vsaki napravi to vneseš enkrat.'}</p><p class="mut" id="gst">${esc(gst)}</p>
+<label for="ghrepo">Repozitorij (uporabnik/ime)</label><input id="ghrepo" value="${esc(GH?GH.repo:'')}" placeholder="janez/skrbnik-podatki" autocapitalize="none" autocomplete="off">
+<label for="ghpath">Datoteka</label><input id="ghpath" value="${esc(GH?GH.path:'podatki.json')}" autocapitalize="none" autocomplete="off">
+<label for="ghtoken">Fine-grained token (Contents: Read and write)</label><input id="ghtoken" type="password" value="${esc(GH?GH.token:'')}" autocomplete="off">
+<div class="row"><button id="ghsave">${GH?'Posodobi povezavo':'Poveži'}</button>${GH?'<button id="ghnow">Sinhroniziraj zdaj</button><button id="ghoff">Prekini povezavo</button>':''}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='ghnow'){gsync()}
+ else if(b.id==='ghoff'){GH=null;localStorage.removeItem(GK);gst='';render();toast('Povezava prekinjena (podatki ostanejo v napravi)')}
+ else if(b.id==='ghsave'){const repo=$('#ghrepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,''),path=$('#ghpath').value.trim()||'podatki.json',token=$('#ghtoken').value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){toast('Vpiši repozitorij (uporabnik/ime) in token');return}
+  GH={repo,path,token};localStorage.setItem(GK,JSON.stringify(GH));gsha=null;gset('Preverjam …');
+  try{const r=await gget();
+   if(r&&!r.sample&&!S.sample&&confirm('V GitHubu že obstajajo podatki.\n\nOK = naloži podatke iz GitHuba (prepiše podatke v tej napravi)\nPrekliči = prepiši GitHub s podatki iz te naprave')){gtake(r);gset('Naloženo iz GitHuba ob '+hm())}
+   else{if(!S.sample)S.upd=Date.now();save();gbusy=false;await gsync()}
+   render();gset(gst)}catch(x){gset('Napaka: '+x.message);render()}}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsync()});
+gsync();
+</script>
+
+</body></html>
